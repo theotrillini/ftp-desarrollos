@@ -24,7 +24,7 @@
         [5, 1, 'vendido', 'Casa terminada y vendida', 501.00, null],
         [6, 2, 'proximo', 'Terreno para una próxima casa', 447.80],
         [7, 2, 'venta', 'En proyecto: plano listo, próximo inicio', 451.70, null, 'uf7'],
-        [8, 2, 'venta', 'En obra, al 80% de avance', 452.03, null, 'uf8'],
+        [8, 2, 'venta', 'Casa terminada, lista para mudarse', 452.03, null, 'uf8'],
         [9, 2, 'proximo', 'Terreno para una próxima casa', 582.20],
         [10, 2, 'venta', 'Casa terminada, lista para mudarse', 581.90, null, 'uf10'],
         [11, 2, 'proximo', 'Terreno para una próxima casa', 577.40]
@@ -155,8 +155,10 @@
     const pick = e => { const g = e.target.closest('.mp-lot'); return g && +g.dataset.n; };
     svg.addEventListener('mouseover', e => { const n = pick(e); if (n) show(n); });
     svg.addEventListener('focusin', e => { const n = pick(e); if (n) show(n); });
-    svg.addEventListener('click', e => { const n = pick(e); if (n) { show(n); if (window.matchMedia('(max-width: 900px)').matches) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
-    svg.addEventListener('keydown', e => { const n = pick(e); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(n); } });
+    // las casas con página propia (UF 4, 7, 8 y 10) llevan directo a su página; el resto muestra su ficha al costado
+    const irA = n => { const uf = LOTES[n - 1][6]; if (uf) location.href = 'casa.html?uf=' + uf; return !!uf; };
+    svg.addEventListener('click', e => { const n = pick(e); if (n && !irA(n)) { show(n); if (window.matchMedia('(max-width: 900px)').matches) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
+    svg.addEventListener('keydown', e => { const n = pick(e); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (!irA(n)) show(n); } });
     card.addEventListener('click', e => {
         const o = e.target.closest('[data-open]');
         if (o && card.dataset.casa && window.openLightboxGal) { window.openLightboxGal(card.dataset.casa, +o.dataset.open); return; }

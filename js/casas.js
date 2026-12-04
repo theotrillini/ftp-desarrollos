@@ -15,8 +15,8 @@ const CASAS = {
         venta: true
     },
     uf8: {
-        lote: 8, estado: ['A la venta · En obra 80%', 'badge-disponible'],
-        resumen: 'Casa de dos dormitorios con suite, semicubierto y lavadero, en obra al 80%.',
+        lote: 8, estado: ['A la venta · Terminada', 'badge-disponible'],
+        resumen: 'Casa de dos dormitorios con suite, semicubierto y lavadero, terminada y lista para mudarse.',
         specs: [['~100 m²', 'Construcción'], ['450 m²', 'Terreno'], ['2', 'Dormitorios'], ['Suite', 'Dorm. principal']],
         desc: [
             'Vivienda de ~100 m² en una planta, pensada para la <strong>luz y la amplitud</strong>. El ingreso lleva a un living-comedor integrado, con ventanales de aluminio negro A30 con DVH que miran al jardín.',
