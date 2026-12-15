@@ -79,34 +79,30 @@ const PLANTAS = {
                         ingreso: [[388, 655], [545, 655], [545, 755], [505, 755], [505, 860], [430, 860], [430, 755], [388, 755]],
                         cochera: [[545, 58], [980, 58], [980, 375], [920, 375], [920, 864], [640, 864], [640, 375], [545, 375]]
                     },
-                    pins: { estar: [252, 682], cocina: [300, 330], ingreso: [476, 690], cochera: [780, 470] }
+                    pins: { estar: [252, 660], cocina: [262, 215], ingreso: [476, 680], cochera: [780, 470] }
                 },
                 ambientes: [
-                    ['estar', 'Estar en doble altura', '', [2]],
-                    ['cocina', 'Cocina y comedor', '', [3]],
-                    ['ingreso', 'Frente e ingreso', '', [0, 1, 9]],
+                    ['estar', 'Estar en doble altura', '', [1]],
+                    ['cocina', 'Cocina con isla', '', [2]],
+                    ['ingreso', 'Ingreso', '', [0]],
                     ['cochera', 'Cochera', '', [0]]
                 ]
             },
             {
                 nombre: 'Planta alta',
                 render: {
-                    src: 'images/uf7/vista-3d-planta-alta.webp', ancho: 1024, alto: 886,
+                    src: 'images/uf7/vista-3d-planta-alta-terraza.webp', ancho: 1024, alto: 886,
                     zonas: {
                         doble: [[90, 440], [378, 440], [378, 800], [90, 800]],
-                        dorm2: [[80, 145], [372, 145], [372, 425], [80, 425]],
-                        bano: [[388, 68], [508, 68], [508, 315], [445, 315], [445, 230], [388, 230]],
-                        dorm: [[650, 65], [940, 65], [940, 420], [650, 420]],
-                        suite: [[512, 68], [645, 68], [645, 350], [512, 350]]
+                        dorm: [[80, 145], [372, 145], [372, 425], [80, 425]],
+                        bano: [[388, 68], [508, 68], [508, 315], [445, 315], [445, 230], [388, 230]]
                     },
-                    pins: { doble: [225, 571], dorm2: [298, 236], bano: [421, 111], dorm: [818, 231], suite: [580, 205] }
+                    pins: { doble: [225, 571], dorm: [298, 236], bano: [430, 111] }
                 },
                 ambientes: [
-                    ['doble', 'Doble altura sobre el estar', '', [2]],
-                    ['dorm2', 'Dormitorio 2', '', [7]],
-                    ['bano', 'Baño', '', [8]],
-                    ['dorm', 'Dormitorio principal', '', [4]],
-                    ['suite', 'Baño en suite', '', [5, 6]]
+                    ['doble', 'Doble altura sobre el estar', '', [1]],
+                    ['dorm', 'Dormitorio', '', [3]],
+                    ['bano', 'Baño', '', [4]]
                 ]
             }
         ]

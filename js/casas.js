@@ -28,15 +28,15 @@ const CASAS = {
     },
     uf7: {
         lote: 7, estado: ['A la venta · En proyecto', 'badge-disponible'],
-        resumen: 'Casa en dos plantas con estar en doble altura, suite y cochera. Proyecto y plano listos, próximo inicio.',
-        specs: [['2', 'Plantas'], ['Doble', 'Altura'], ['2', 'Dormitorios'], ['2 + toilette', 'Baños']],
+        resumen: 'Casa en dos plantas con estar en doble altura, terraza y cochera. Proyecto y plano listos, próximo inicio.',
+        specs: [['2', 'Plantas'], ['452 m²', 'Terreno'], ['1', 'Dormitorio'], ['1 + toilette', 'Baño']],
         desc: [
             'Vivienda contemporánea en <strong>dos plantas</strong>. Se entra por un ingreso cubierto junto a la escalera, con cochera al costado.',
             'En planta baja, el <strong>estar en doble altura</strong> se abre a la cocina-comedor. La cocina tiene <strong>isla con desayunador</strong>, muebles de madera, mesada blanca y revestimiento subway, y se completa con lavadero, despensa y toilette.',
-            'En planta alta están el <strong>dormitorio principal en suite</strong>, con placares y baño con doble bacha y bañera, un segundo dormitorio con placard y un baño completo con ducha. Desde el pasillo se ve el estar en doble altura.',
+            'En planta alta están el <strong>dormitorio con placard</strong> y un baño completo con ducha. El pasillo balconea sobre el estar en doble altura y sale a una amplia <strong>terraza</strong> sobre la cochera.',
             'El proyecto admite personalización según requerimientos del comprador.'
         ],
-        tags: ['Doble altura', 'Suite', 'Cocina con isla', 'Lavadero y despensa', 'Toilette en PB', 'Cochera', 'Personalizable'],
+        tags: ['Doble altura', 'Terraza', 'Cocina con isla', 'Lavadero y despensa', 'Toilette en PB', 'Cochera', 'Personalizable'],
         planos: [], venta: true
     },
     uf4: {
@@ -56,7 +56,7 @@ const CASAS = {
 /* Nombre de cada foto (mismo orden que `galleries` en script.js) */
 const FOTOS = {
     uf10: ['Fachada', 'Exterior', 'Cocina', 'Cocina', 'Living', 'Patio', 'Dormitorio', 'Dormitorio principal', 'Escritorio', 'Baño', 'Baño · vanitory', 'Baño completo'],
-    uf7: ['Frente', 'Frente de noche', 'Estar en doble altura', 'Cocina', 'Dormitorio principal', 'Baño en suite', 'Baño en suite', 'Dormitorio 2', 'Baño', 'Lateral'],
+    uf7: ['Frente', 'Estar en doble altura', 'Cocina', 'Dormitorio', 'Baño'],
     uf8: ['Frente', 'Living', 'Cocina', 'Dormitorio principal', 'Baño en suite', 'Baño', 'Semicubierto', 'Lavadero'],
     uf4: ['Fachada', 'Living comedor', 'Living comedor', 'Cocina', 'Dormitorio principal', 'Baño', 'Patio']
 };

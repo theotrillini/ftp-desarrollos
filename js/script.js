@@ -14,16 +14,11 @@ const galleries = {
         'images/uf10/banio3.webp',
     ],
     uf7: [
-        'images/uf7/frente-dia.webp',
-        'images/uf7/frente-noche.webp',
+        'images/uf7/frente-hd.webp',
         'images/uf7/estar.webp',
         'images/uf7/cocina.webp',
-        'images/uf7/dormitorio-principal.webp',
-        'images/uf7/bano-suite.webp',
-        'images/uf7/bano-suite-2.webp',
         'images/uf7/dormitorio-2.webp',
         'images/uf7/bano.webp',
-        'images/uf7/lateral.webp',
     ],
     uf8: [
         'images/uf8/frente-hd.webp',
