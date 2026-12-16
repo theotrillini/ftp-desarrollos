@@ -9,7 +9,6 @@
     if (!svg) return;
 
     const ESTADOS = {
-        ftp: ['Desarrollo FTP', 'st-ftp'],
         terminada: ['Terminada', 'st-terminada'],
         obra: ['En obra', 'st-obra'],
         proyecto: ['En proyecto', 'st-proyecto'],
@@ -17,9 +16,9 @@
     };
     // n, quinta, estado, detalle, superficie (m²), frente (m), unidad con ficha
     const LOTES = [
-        [1, 1, 'ftp', 'Casa de Barrio Los Ginkgos', 516.00, null],
-        [2, 1, 'ftp', 'Casa de Barrio Los Ginkgos', 592.00, null],
-        [3, 1, 'ftp', 'Casa de Barrio Los Ginkgos', 443.00, null],
+        [1, 1, 'terminada', 'Casa terminada', 516.00, null],
+        [2, 1, 'terminada', 'Casa terminada', 592.00, null],
+        [3, 1, 'terminada', 'Casa terminada', 443.00, null],
         [4, 1, 'terminada', 'Casa de 131 m² en una planta', 623.00, null, 'uf4'],
         [5, 1, 'terminada', 'Casa terminada', 501.00, null],
         [6, 2, 'proximo', 'Terreno para una próxima casa', 447.80],

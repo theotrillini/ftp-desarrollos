@@ -381,7 +381,6 @@ section { padding: 110px 0; }
 .st-obra { --st: var(--dev); --st-bg: #F2E6D3; }
 .st-proyecto { --st: var(--hot); --st-bg: #F3E0D6; }
 .st-terminada { --st: var(--ok); --st-bg: #E1E6DB; }
-.st-ftp { --st: var(--sold); --st-bg: #E4E0DB; }
 .st-terreno { --st: transparent; --st-line: var(--muted); --st-bg: var(--paper); }
 .st-vendido { --st: var(--sold); --st-bg: #E4E0DB; }
 .lote { position: relative; min-height: 168px; border-radius: var(--radius); background: var(--st-bg); border: 1px solid var(--rule); border-top: 5px solid var(--st, var(--rule)); min-width: 0; }
