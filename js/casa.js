@@ -9,8 +9,6 @@
     const nombres = FOTOS[uf] || [];
 
     document.title = `UF ${n} | Barrio Los Ginkgos | FTP Desarrollos`;
-    const wa = 'https://wa.me/5491140283277?text=' + encodeURIComponent(`Hola! Me interesa la UF ${n} del Barrio Los Ginkgos. ¿Podrían darme más información?`);
-    ['navWa', 'ciWa', 'waFloat'].forEach(id => { $(id).href = wa; });
 
     /* Portada y datos */
     $('heroBg').style.backgroundImage = `url('${fotos[0]}')`;
@@ -21,8 +19,6 @@
     $('casaTitle').innerHTML = `Unidad Funcional <em>${n}</em>`;
     $('casaDesc').innerHTML = c.desc.map(p => `<p>${p}</p>`).join('');
     $('casaTags').innerHTML = c.tags.map(t => `<span>✓ ${t}</span>`).join('');
-    $('formUnit').value = uf;
-    $('formTitle').textContent = c.venta ? `Consultá por la UF ${n}` : 'Consultá por casas disponibles';
 
     /* Recorrido por la planta ilustrada: cada ambiente abre sus fotos */
     const planta = typeof PLANTAS !== 'undefined' && PLANTAS[uf] ? dibujarPlanta(uf, $('plantaCasa')) : null;

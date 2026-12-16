@@ -9,27 +9,27 @@
     if (!svg) return;
 
     const ESTADOS = {
-        vendido: ['Vendido', 'st-vendido'],
-        venta: ['A la venta', 'st-disponible'],
+        ftp: ['Desarrollo FTP', 'st-ftp'],
+        terminada: ['Terminada', 'st-terminada'],
         obra: ['En obra', 'st-obra'],
         proyecto: ['En proyecto', 'st-proyecto'],
         proximo: ['Próximo proyecto', 'st-terreno', 'Próximo']
     };
     // n, quinta, estado, detalle, superficie (m²), frente (m), unidad con ficha
     const LOTES = [
-        [1, 1, 'vendido', 'Casa vendida', 516.00, null],
-        [2, 1, 'vendido', 'Casa vendida', 592.00, null],
-        [3, 1, 'vendido', 'Casa vendida', 443.00, null],
-        [4, 1, 'vendido', 'Casa de 131 m² vendida', 623.00, null, 'uf4'],
-        [5, 1, 'vendido', 'Casa terminada y vendida', 501.00, null],
+        [1, 1, 'ftp', 'Casa de Barrio Los Ginkgos', 516.00, null],
+        [2, 1, 'ftp', 'Casa de Barrio Los Ginkgos', 592.00, null],
+        [3, 1, 'ftp', 'Casa de Barrio Los Ginkgos', 443.00, null],
+        [4, 1, 'terminada', 'Casa de 131 m² en una planta', 623.00, null, 'uf4'],
+        [5, 1, 'terminada', 'Casa terminada', 501.00, null],
         [6, 2, 'proximo', 'Terreno para una próxima casa', 447.80],
-        [7, 2, 'venta', 'En proyecto: plano listo, próximo inicio', 451.70, null, 'uf7'],
-        [8, 2, 'venta', 'Casa terminada, lista para mudarse', 452.03, null, 'uf8'],
+        [7, 2, 'proyecto', 'Plano listo, próximo inicio', 451.70, null, 'uf7'],
+        [8, 2, 'terminada', 'Casa terminada', 452.03, null, 'uf8'],
         [9, 2, 'proximo', 'Terreno para una próxima casa', 582.20],
-        [10, 2, 'venta', 'Casa terminada, lista para mudarse', 581.90, null, 'uf10'],
+        [10, 2, 'terminada', 'Casa terminada', 581.90, null, 'uf10'],
         [11, 2, 'proximo', 'Terreno para una próxima casa', 577.40]
     ];
-    // con casa (vendida, en obra, terminada o en proyecto) se llama UF; si es solo terreno, Lote
+    // con casa (en obra, terminada o en proyecto) se llama UF; si es solo terreno, Lote
     const nombre = n => LOTES[n - 1][3].startsWith('Terreno') ? 'Lote' : 'UF';
 
     /* Geometría base en metros, sin girar: x de izquierda a derecha, y desde el fondo (0) hacia Azcuénaga (AZ) */
@@ -57,14 +57,14 @@
 
     // banda cruzada en la esquina de arriba a la derecha de cada lote, con su estado
     // (recortada con la forma del lote para que no se salga)
-    const BANDA = { vendido: 'VENDIDO', venta: 'EN VENTA', proximo: 'PRÓXIMO' };
+    const BANDA = { terminada: 'TERMINADA', proyecto: 'PROYECTO', proximo: 'PRÓXIMO' };
     const banda = (n, est, x1, y1, x2, y2) => {
         const pts = [rot(x1 + .45, y1 + .45), rot(x2 - .45, y2 - .45)];
-        // en pantallas angostas el plano se achica: la banda va más grande para que se lea
-        const g = innerWidth < 600 ? 1.55 : 1, xr = Math.max(pts[0][0], pts[1][0]), yt = Math.min(pts[0][1], pts[1][1]), k = 5.2 * g;
+        // en pantallas angostas el texto no se lee: queda solo la esquina de color, que explican las referencias
+        const chico = innerWidth < 600, xr = Math.max(pts[0][0], pts[1][0]), yt = Math.min(pts[0][1], pts[1][1]), k = chico ? 3.6 : 6.3;
         return `<clipPath id="mpc${n}"><polygon points="${poly(x1 + .45, y1 + .45, x2 - .45, y2 - .45)}"/></clipPath>` +
-            `<g class="mp-flag mp-flag-${est}" clip-path="url(#mpc${n})"><g transform="translate(${xr - k} ${yt + k}) rotate(45) scale(${g})">` +
-            `<rect x="-16" y="-1.9" width="32" height="3.8"/><text x="0" y=".75">${BANDA[est]}</text></g></g>`;
+            `<g class="mp-flag mp-flag-${est}" clip-path="url(#mpc${n})"><g transform="translate(${xr - k} ${yt + k}) rotate(45)">` +
+            `<rect x="-16" y="-1.9" width="32" height="3.8"/>${chico ? '' : `<text x="0" y=".75">${BANDA[est]}</text>`}</g></g>`;
     };
 
     let s = '';
@@ -75,7 +75,7 @@
         s += `<g class="mp-lot ${ESTADOS[est][1]}" data-n="${n}" tabindex="0" role="button" aria-label="${nombre(n)} ${n}: ${ESTADOS[est][0]}">` +
             `<polygon points="${poly(x1 + .45, y1 + .45, x2 - .45, y2 - .45)}"/>` +
             `<text x="${cx}" y="${cy + 1}" class="mp-n">${String(n).padStart(2, '0')}</text>` +
-            (BANDA[est] ? banda(n, est, x1, y1, x2, y2) : `<text x="${cx}" y="${cy + 5.2}" class="mp-st">${(ESTADOS[est][2] || ESTADOS[est][0]).toUpperCase()}</text>`) + '</g>';
+            (BANDA[est] ? banda(n, est, x1, y1, x2, y2) : '') + '</g>';
     });
     s += '</g>';
     // Nombres de calles, acceso y norte
@@ -139,8 +139,6 @@
         actual = n;
         const [, , est, det, sup, fr, uf] = LOTES[n - 1];
         svg.querySelectorAll('.mp-lot').forEach(g => g.classList.toggle('on', +g.dataset.n === n));
-        const esUF = nombre(n) === 'UF';
-        const wa = 'https://wa.me/5491140283277?text=' + encodeURIComponent(`Hola! Me interesa ${esUF ? 'la UF' : 'el lote'} ${n} del Barrio Los Ginkgos.`);
         card.dataset.casa = uf || '';
         card.innerHTML =
             `<span class="mp-chip ${ESTADOS[est][1]}">${ESTADOS[est][0]}</span>` +
@@ -149,8 +147,7 @@
             (uf ? casa(uf) : '') +
             `<dl>` +
             (fr ? `<div><dt>Frente</dt><dd>≈ ${fr.toFixed(1).replace('.', ',')} m</dd></div>` : '') +
-            `<div><dt>Superficie</dt><dd>${fmt(sup)} m²</dd></div></dl>` +
-            (est === 'vendido' ? '' : `<a href="${wa}" target="_blank" rel="noopener" class="btn-outline btn-block">Consultar por ${esUF ? 'esta unidad' : 'este lote'}</a>`);
+            `<div><dt>Superficie</dt><dd>${fmt(sup)} m²</dd></div></dl>`;
     }
     const pick = e => { const g = e.target.closest('.mp-lot'); return g && +g.dataset.n; };
     svg.addEventListener('mouseover', e => { const n = pick(e); if (n) show(n); });

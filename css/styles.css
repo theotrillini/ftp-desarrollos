@@ -1,7 +1,7 @@
 /* =========================================================
    FTP Desarrollos — sistema de diseño
    Según el manual de marca: negro gastado #1C1C1C para textos y acciones, hueso #F2F1EB
-   para fondos y verde musgo #2B481F solo en detalles (lotes en venta, unidades disponibles).
+   para fondos y verde musgo #2B481F solo en detalles (lotes y casas terminadas).
    Montserrat para todo (extranegrita en títulos) y DejaVu Serif para frases cortas.
    ========================================================= */
 :root {
@@ -96,7 +96,7 @@ button { font-family: inherit; }
 .serif, .hero-sub { font-family: var(--f-serif); }
 
 /* === BOTONES === */
-.btn-primary, .btn-ghost, .btn-outline, .btn-no-disponible {
+.btn-primary, .btn-ghost, .btn-outline {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -119,7 +119,6 @@ button { font-family: inherit; }
 .btn-outline { border-color: var(--ink); color: var(--ink); }
 .btn-outline:hover { background: var(--ink); color: var(--paper); }
 .btn-block { width: 100%; }
-.btn-no-disponible { width: 100%; background: var(--sand); color: var(--muted); cursor: default; }
 
 /* === NAVEGACIÓN === */
 .navbar {
@@ -142,19 +141,11 @@ button { font-family: inherit; }
 .nav-menu { display: flex; align-items: center; gap: 30px; }
 .nav-menu a { font: 600 13px/1 var(--f-label); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.88); }
 .nav-menu a:hover { color: #fff; }
-.nav-menu a.nav-wa {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 11px 18px; border: 1px solid rgba(255,255,255,.5); border-radius: var(--radius-btn); color: #fff;
-}
-.nav-menu a.nav-wa::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #3FCB72; }
-.nav-menu a.nav-wa:hover { background: rgba(255,255,255,.12); }
 
 .navbar.scrolled, .navbar.navbar-static { background: rgba(242,241,235,.94); backdrop-filter: blur(10px); border-bottom-color: var(--rule); }
 .navbar.scrolled .logo, .navbar.navbar-static .logo { color: var(--ink); }
 .navbar.scrolled .nav-menu a, .navbar.navbar-static .nav-menu a { color: var(--ink-2); }
 .navbar.scrolled .nav-menu a:hover, .navbar.navbar-static .nav-menu a:hover { color: var(--accent); }
-.navbar.scrolled .nav-menu a.nav-wa, .navbar.navbar-static .nav-menu a.nav-wa { border-color: var(--ink); color: var(--ink); }
-.navbar.scrolled .nav-menu a.nav-wa:hover, .navbar.navbar-static .nav-menu a.nav-wa:hover { background: var(--ink); color: var(--paper); }
 
 /* menú "Proyectos": barra ancha debajo del menú. Se abre con clic; primero los proyectos
    y, al elegir uno, sus unidades. Igual en todas las páginas */
@@ -298,7 +289,6 @@ section { padding: 110px 0; }
 }
 .pc-status-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
 .pc-status-badge.nuevo::before { background: var(--hot); }
-.pc-status-badge.vendida::before { background: #C62828; }
 .pc-info { padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 16px; }
 .pc-location { display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 var(--f-label); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .pc-info h3 { font-size: clamp(30px, 3.6vw, 46px); }
@@ -390,7 +380,8 @@ section { padding: 110px 0; }
 .st-disponible { --st: var(--ok); --st-bg: #E1E6DB; }
 .st-obra { --st: var(--dev); --st-bg: #F2E6D3; }
 .st-proyecto { --st: var(--hot); --st-bg: #F3E0D6; }
-.st-terminada { --st: var(--wood); --st-bg: #E8DDD2; }
+.st-terminada { --st: var(--ok); --st-bg: #E1E6DB; }
+.st-ftp { --st: var(--sold); --st-bg: #E4E0DB; }
 .st-terreno { --st: transparent; --st-line: var(--muted); --st-bg: var(--paper); }
 .st-vendido { --st: var(--sold); --st-bg: #E4E0DB; }
 .lote { position: relative; min-height: 168px; border-radius: var(--radius); background: var(--st-bg); border: 1px solid var(--rule); border-top: 5px solid var(--st, var(--rule)); min-width: 0; }
@@ -430,18 +421,17 @@ section { padding: 110px 0; }
 /* lotes sobre la vista aérea: borde blanco y un velo suave con el color de su estado */
 .mp-lot polygon { fill: var(--st); fill-opacity: .2; stroke: #fff; stroke-opacity: .9; stroke-width: .45; transition: fill-opacity .15s, stroke-width .15s; }
 .mp-lot.st-terreno polygon { fill: #fff; fill-opacity: .06; }
-.mp-lot.st-vendido polygon { fill: #1A1A1A; fill-opacity: .34; }
 .mp-lot:hover polygon, .mp-lot:focus polygon, .mp-lot.on polygon { fill-opacity: .48; stroke-width: .9; }
 .mp-lot.st-terreno.on polygon, .mp-lot.st-terreno:hover polygon { fill: #fff; fill-opacity: .26; }
 .mp-n { font: 500 6px var(--f-mono); fill: #fff; text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: rgba(10, 10, 10, .62); stroke-width: .9px; stroke-linejoin: round; }
 .mp-st { font: 700 2.1px var(--f-label); letter-spacing: .3px; fill: #fff; text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: rgba(10, 10, 10, .62); stroke-width: .55px; stroke-linejoin: round; }
-.mp-lot.st-vendido .mp-n, .mp-lot.st-vendido .mp-st { fill: rgba(255, 255, 255, .82); }
 .mp-flag { pointer-events: none; }
-.lotes-legend i.st-vendido { --st: #C62828; }
-.lotes-legend i.st-disponible { --st: var(--verde); }
+.lotes-legend i.st-terminada { --st: var(--verde); }
+.lotes-legend i.st-proyecto { --st: var(--ink); }
 .lotes-legend i.st-terreno { --st: #E09A1A; --st-line: transparent; }
 .mp-flag rect { fill: #C62828; stroke: rgba(255, 255, 255, .85); stroke-width: .2; }
-.mp-flag-venta rect { fill: var(--verde); }
+.mp-flag-terminada rect { fill: var(--verde); }
+.mp-flag-proyecto rect { fill: var(--ink); }
 .mp-flag-proximo rect { fill: #E09A1A; }
 .mp-flag text { font: 700 2.1px var(--f-label); letter-spacing: .3px; fill: #fff; text-anchor: middle; }
 .mp-card { background: var(--paper-2); border: 1px solid var(--rule); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 20px; display: grid; gap: 12px; }
@@ -597,16 +587,14 @@ section { padding: 110px 0; }
 .ufc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .ufc:hover .ufc-img img { transform: scale(1.04); }
 .ufc-img-overlay { display: none; }
-.ufc-vendida .ufc-img img { filter: grayscale(.8); opacity: .8; }
-.badge-disponible, .badge-desarrollo, .badge-vendida {
+.badge-disponible, .badge-desarrollo {
     display: inline-flex; align-items: center; gap: 7px;
     font: 600 11px/1 var(--f-label); letter-spacing: .14em; text-transform: uppercase;
     background: var(--paper); color: var(--ink); padding: 8px 12px; border-radius: var(--radius-btn);
 }
-.badge-disponible::before, .badge-desarrollo::before, .badge-vendida::before { content: ''; width: 7px; height: 7px; border-radius: 50%; }
+.badge-disponible::before, .badge-desarrollo::before { content: ''; width: 7px; height: 7px; border-radius: 50%; }
 .badge-disponible::before { background: var(--ok); }
 .badge-desarrollo::before { background: var(--dev); }
-.badge-vendida::before { background: var(--sold); }
 .ufc-img > [class^="badge-"] { position: absolute; top: 12px; left: 12px; }
 .ufc-body { padding: 18px 18px 16px; }
 .ufc-top h3 { font-size: 26px; margin-bottom: 10px; }
@@ -638,44 +626,6 @@ section { padding: 110px 0; }
 .uf-desc strong { color: var(--ink); font-weight: 600; }
 .uf-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .uf-tags span { font: 600 12px var(--f-label); letter-spacing: .04em; padding: 7px 10px; border: 1px solid var(--rule); border-radius: 2px; color: var(--ink-2); }
-.ufd-vendida .gallery-main img { filter: grayscale(.5); }
-
-/* === CONTACTO === */
-.section-contacto { background: var(--night); color: var(--on-night); }
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 64px; align-items: start; }
-.contact-info h2 { font-size: clamp(34px, 4.6vw, 56px); color: #fff; margin-bottom: 18px; }
-.contact-info h2 em { color: var(--em); }
-.contact-info > p { color: var(--on-night-2); max-width: 44ch; margin-bottom: 30px; }
-.ci-list { border-top: 1px solid var(--night-rule); }
-.ci-item { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--night-rule); }
-.ci-icon { color: var(--on-night-3); padding-top: 3px; }
-.ci-item strong { display: block; font: 600 11px var(--f-label); letter-spacing: .16em; text-transform: uppercase; color: var(--on-night-2); margin-bottom: 3px; }
-.ci-item a, .ci-item span { color: #fff; }
-.ci-item a { border-bottom: 1px solid transparent; transition: color var(--ease), border-color var(--ease); }
-.ci-item a:hover { color: #fff; border-bottom-color: rgba(255, 255, 255, .45); }
-.contact-form { background: var(--paper); color: var(--ink); border-radius: 14px; padding: clamp(24px, 3vw, 40px); box-shadow: 0 24px 60px rgba(0, 0, 0, .28); }
-.contact-form h3 { font-size: 26px; margin-bottom: 22px; }
-.fg { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; min-width: 0; }
-.fg-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.fg label { font: 600 11px var(--f-label); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-.fg input, .fg select, .fg textarea {
-    font: 400 16px var(--f-display); color: var(--ink);
-    background: #fff; border: 1px solid rgba(20, 20, 20, .22); border-radius: 8px; padding: 13px 14px; width: 100%;
-    transition: border-color var(--ease), box-shadow var(--ease);
-}
-.fg input::placeholder, .fg textarea::placeholder { color: #A0968C; }
-.fg input:hover, .fg select:hover, .fg textarea:hover { border-color: rgba(20, 20, 20, .4); }
-.fg input:focus, .fg select:focus, .fg textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20, 20, 20, .1); }
-/* flecha propia en el desplegable, igual en todos los navegadores */
-.fg select {
-    appearance: none; -webkit-appearance: none; padding-right: 42px; cursor: pointer;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%236C6158%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-position: right 16px center;
-}
-.form-note { margin-top: 14px; font-size: 13px; color: var(--muted); text-align: center; }
-.form-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.fg textarea { resize: vertical; }
-.hp-field { position: absolute; left: -9999px; }
 
 /* === PIE === */
 .footer { background: var(--night-2); color: var(--on-night-2); padding: 70px 0 30px; }
@@ -687,18 +637,6 @@ section { padding: 110px 0; }
 .footer-nav, .footer-contact { display: flex; flex-direction: column; gap: 9px; font-size: 15px; }
 .footer a:hover { color: #fff; }
 .footer-bottom { padding-top: 22px; font-size: 13px; }
-
-/* === WHATSAPP FLOTANTE === */
-.wa-float {
-    position: fixed; z-index: 90;
-    right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px));
-    width: 56px; height: 56px; border-radius: 50%;
-    background: var(--ink); display: grid; place-items: center;
-    box-shadow: 0 10px 30px rgba(10,10,10,.3); border: 2px solid #3FCB72;
-}
-.wa-float:hover { background: #128C4B; }
-.wa-float { transition: opacity var(--ease), transform var(--ease), background var(--ease); }
-.wa-float.oculto { opacity: 0; transform: translateY(16px); pointer-events: none; }
 
 /* === VISOR DE IMÁGENES (Ginkgos) === */
 .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(10,10,10,.95); display: none; align-items: center; justify-content: center; padding: 70px 70px 120px; }
@@ -850,7 +788,6 @@ section { padding: 110px 0; }
     }
     .nav-menu.open { transform: none; visibility: visible; }
     .nav-menu a { color: var(--ink) !important; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
-    .nav-menu a.nav-wa { margin-top: 14px; justify-content: center; border-color: var(--ink) !important; }
     /* en el celular la barra se abre dentro del menú: proyectos y, al tocar uno, sus unidades */
     .nav-drop-btn { width: 100%; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 14px; color: var(--ink) !important; }
     .nav-mega { position: static; display: none; background: none; border: 0; border-bottom: 1px solid var(--rule); box-shadow: none; opacity: 1; visibility: visible; transform: none; transition: none; }
@@ -878,7 +815,7 @@ section { padding: 110px 0; }
     .proyecto-card, .proyecto-card:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
     .proyecto-card:nth-child(even) .pc-image { order: 0; }
     .pc-image { aspect-ratio: 16 / 10; min-height: 0; }
-    .recorrido-grid, .nosotros-grid, .barrio-grid, .contact-grid, .edificio-grid, .ufd-body { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .recorrido-grid, .nosotros-grid, .barrio-grid, .edificio-grid, .ufd-body { grid-template-columns: minmax(0, 1fr); gap: 36px; }
     .unit-block { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .casa-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .casa-ubic { position: static; }
@@ -900,7 +837,6 @@ section { padding: 110px 0; }
     .uf-cards-grid { grid-template-columns: minmax(0, 1fr); }
     .barrio-features, .terminaciones { grid-template-columns: minmax(0, 1fr); }
     .bf-item:nth-child(even) { padding-left: 0; border-left: 0; }
-    .fg-row { grid-template-columns: minmax(0, 1fr); }
     .nosotros-stats, .pc-facts { grid-template-columns: minmax(0, 1fr); }
     .nosotros-foto { aspect-ratio: 3 / 2; margin-top: 32px; }
     .nosotros-body { padding-top: 0; }
